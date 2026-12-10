@@ -47,6 +47,10 @@ provedor, contrato do cliente sem rede e fluxo MCP de indexar/gerar com
 citação validada.
 
 
+O workflow `.github/workflows/testes.yml` roda esta suíte no GitHub
+Actions a cada push e pull request; a primeira execução, em 2026-12-10,
+concluiu com sucesso.
+
 ## Execução real com Gemini — 2026-12-09
 
 Primeiro uso real, com autorização explícita de envio do PDF fictício:
