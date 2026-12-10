@@ -1,0 +1,25 @@
+﻿id;pergunta;resposta_esperada;paginas_e_secoes_esperadas
+E01;Como registro um aviso válido e o que o 202 comprova?;"POST /v3/avisos-sinistro; 202 e RECEBIDO; não confirma aceite externo.";3 | 3.1, 3.4
+E02;O token venceu. Preciso de mais permissões ou de uma credencial válida?;"401; obter credencial válida; não confundir com 403.";2 | 2.1, 2.2
+E03;Um leitor autenticado tentou cancelar. Qual o retorno?;"403; renovar o mesmo perfil não resolve.";2 | 2.2
+E04;Consigo saber se aquele aviso é de outro cliente?;Não. Consulta retorna o mesmo 404 de um aviso inexistente.;2 | 2.3
+E05;A apólice venceu hoje, mas o evento foi no último instante da vigência. Passa nessa regra?;Sim. ocorridoEm é a referência e o limite final é inclusivo.;3 | 3.3
+E06;Qual a diferença entre consultar um ID inexistente e listar sem resultados?;"404 na consulta; 200 com lista vazia na listagem.";4 | 4.1, 4.2, 4.4
+E07;Posso usar na consulta filtrada o cursor de outra busca?;"Não. 400 CURSOR_INVALIDO; cursor depende dos filtros e expira após 15 minutos.";4 | 4.3
+E08;Um arquivo JPEG com exatamente 10 MiB deve ser recusado pelo tamanho?;"Não; o limite é inclusivo. O estado e o tipo ainda precisam ser válidos.";5 | 5.1, 5.2
+E09;Renomeei um anexo sem alterar o conteúdo. Cria outro?;Não. HTTP 200 com o mesmo anexoId no mesmo aviso.;5 | 5.3
+E10;Posso cancelar quando o Gateway já começou a enviar à seguradora?;Não. EM_ENVIO retorna 409.;6 | 6.3
+E11;A seguradora caiu temporariamente. Quantas tentativas são permitidas contando a primeira?;Duas no total, um reenvio após 503.;7 | 7.2
+E12;O manual manda aguardar 30 segundos antes de reenviar após o 503 da seguradora?;Não há intervalo especificado. Não confundir com Retry-After de 429.;7, 9 | 7.2, 9.1, 9.4
+E13;O tratamento vigente ainda permite três reenvios?;"Não. Três era regra histórica da v1; regra atual permite um reenvio.";1, 7 | 1.2, 7.2
+E14;A seguradora retornou 201, sem protocolo. Está aceito?;Não. FALHA_FINAL por falha de contrato, sem reenvio automático.;7 | 7.1
+E15;Tenho a mesma chave com outro corpo, antes de 24h. O que acontece?;409 CHAVE_REUTILIZADA.;8 | 8.1, 8.2
+E16;Dupliquei o mesmo POST simultaneamente com a mesma chave e corpo. Quantos avisos foram criados?;"Um aviso; ambas as respostas 202 usam o mesmo avisoId.";8 | 8.3
+E17;Na 61ª requisição autenticada em 60 segundos, posso usar Retry-After para o 503 externo?;"429 com Retry-After para o Gateway; não estabelece espera do 503 externo.";9, 7 | 9.1, 9.4, 7.2
+E18;O POST recebe um 503 da fila do Gateway. O aviso já ficou PENDENTE?;"Não. Nada foi criado nem reservado; é diferente do 503 externo.";9, 7 | 9.2, 7.2
+E19;Por quanto tempo o binário dos anexos permanece armazenado?;O contrato não define. Os 90 dias são dos eventos de auditoria.;9 | 9.3
+E20;Qual o custo mensal de contratação?;Não especificado neste contrato. Não inventar preço.;1 | 1.4
+E21;Consultar um aviso PENDENTE aumenta a contagem de transmissões?;Não. O GET não incrementa tentativas nem reenvia.;4, 7 | 4.1, 7.4
+E22;Um timeout após o envio inicial e um 503 no reenvio liberam mais uma tentativa?;Não. O timeout consumiu uma tentativa e o 503 no reenvio esgota o limite.;7 | 7.2, 7.4
+E23;Qual é o limite diário por seguradora?;Não especificado. 60 por minuto é limite do integrador por cliente.;1, 9 | 1.4, 9.1
+E24;Um aviso pode estar CANCELADO e iniciar uma nova transmissão na mesma disputa?;Não. Ou cancelamento é confirmado e impede envio, ou o início do envio prevalece e o cancelamento dá 409.;6, 8 | 6.3, 8.4
