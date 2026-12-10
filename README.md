@@ -73,8 +73,7 @@ conjunto de avaliação funciona como regressão: mudou chunking, busca ou
 modelo, roda-se o eval antes de confiar no resultado.
 
 Resultados, comandos e limites das validações estão registrados em
-[`EVIDENCIAS.md`](EVIDENCIAS.md); a suíte de 14 testes roda no GitHub a
-cada push pelo workflow `.github/workflows/testes.yml`.
+[`EVIDENCIAS.md`](EVIDENCIAS.md).
 
 ## Uso
 

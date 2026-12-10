@@ -46,8 +46,6 @@ falsa, abstenção sem base, lote falho sem gravação parcial, gabarito fora do
 provedor, contrato do cliente sem rede e fluxo MCP de indexar/gerar com
 citação validada.
 
-O workflow `.github/workflows/testes.yml` roda esta suíte no GitHub a cada
-push e pull request.
 
 ## Execução real com Gemini — 2026-12-09
 
